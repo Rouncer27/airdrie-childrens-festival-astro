@@ -1,0 +1,16 @@
+---
+import { Picture } from "astro:assets";
+import "./kidsBanner.scss";
+
+const { image, alt } = Astro.props.data;
+---
+
+<div class="kids-banner" data-animate="focus">
+  <Picture
+    src={image}
+    alt={alt}
+    widths={[640, 960, 1280, 1920, 2560, 3840]}
+    sizes="100vw"
+    formats={["avif", "webp"]}
+  />
+</div>

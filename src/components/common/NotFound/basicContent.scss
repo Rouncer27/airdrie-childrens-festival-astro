@@ -1,0 +1,33 @@
+@use "../../../styles/abstracts/" as *;
+@use "../../../styles/global/buttons";
+@use "../../../styles/global/paragraphs";
+@use "../../../styles/global/headlines";
+
+.not-found-main {
+  padding: 5rem 0 10rem;
+
+  &-title {
+    width: 100%;
+    text-align: center;
+
+    h1 {
+      @extend .hl-one;
+      color: $primaryColor;
+      font-weight: 700;
+    }
+  }
+
+  &-content {
+    width: 100%;
+    text-align: center;
+
+    p {
+      @extend .p-two;
+    }
+
+    a {
+      @extend .btn-one;
+      margin-left: 1rem;
+    }
+  }
+}

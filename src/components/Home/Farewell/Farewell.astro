@@ -1,0 +1,32 @@
+---
+import Wrapper from "../../common/shared/Wrapper.astro";
+import "./farewell.scss";
+
+const { title, update, paragraphs, signature } = Astro.props.data;
+---
+
+<section class="farewell" aria-labelledby="farewell-title">
+  <Wrapper wrapType="stand" classes="farewell-wrapper">
+    <div class="farewell-title" data-animate="fade-up">
+      <h1 id="farewell-title">{title}</h1>
+    </div>
+    <div
+      class="farewell-content"
+      data-animate="fade-up"
+      data-animate-delay="0.2"
+    >
+      <p class="farewell-content-update">
+        <strong>
+          {update.label} -{" "}
+          <time datetime={update.date}>{update.dateLabel}</time>
+        </strong>
+      </p>
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      <p class="farewell-content-signature">
+        <em>{signature}</em>
+      </p>
+    </div>
+  </Wrapper>
+</section>

@@ -1,23 +1,86 @@
+---
+import Header from "./Header.astro";
+import OrganizationSchema from "../components/common/Seo/OrganizationSchema.astro";
+// Import Global Styles
+import "../styles/styles.scss";
+// Import Fonts (keep in sync with styles/abstracts/_fonts.scss)
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/400-italic.css";
+import "@fontsource/open-sans/700.css";
+// Base Site Data
+import { baseData } from "../data/siteData";
+// What SEO data was passed via Astro.props
+const {
+  metaImg = null,
+  metaTitle = null,
+  metaDescription = null,
+  noIndex = false,
+} = Astro.props;
+// 2️⃣ SEO fallback data
+const title = metaTitle ? metaTitle : baseData.title;
+const description = metaDescription ? metaDescription : baseData.description;
+const imgSrc = metaImg ? metaImg : baseData.siteImg;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? baseData.url)
+  .href;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="image" content={imgSrc} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- OpenGraph Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imgSrc} />
+    <meta property="og:image:alt" content={description} />
+    <meta property="og:site_name" content={baseData.title} />
+    <meta property="og:locale" content={baseData.locale} />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imgSrc} />
+    <meta name="twitter:image:alt" content={description} />
+    <meta name="twitter:creator" content={baseData.organizationName} />
+    <!-- Structured Data -->
+    <OrganizationSchema />
+
+    <!-- Animations: hide animated elements only when motion is allowed, and show
+         everything again if the animation script hasn't loaded within 3 seconds -->
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-animations");
+        setTimeout(() => {
+          if (!window.__animationsReady) {
+            document.documentElement.classList.remove("has-animations");
+          }
+        }, 3000);
+      }
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <script>
+      import "../utils/animations.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import { Picture } from "astro:assets";
+import "./logo.scss";
+
+// Pass a local image import from src/assets, e.g. import mainLogo from "../assets/logo.png"
+const { image, alt, classes, widths, sizes, eager = false } = Astro.props;
+---
+
+{image && (
+  <div class:list={["logo", classes]}>
+    <Picture
+      src={image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      formats={["avif", "webp"]}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+    />
+  </div>
+)}

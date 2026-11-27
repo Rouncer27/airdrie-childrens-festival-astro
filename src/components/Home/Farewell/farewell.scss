@@ -1,0 +1,58 @@
+@use "../../../styles/abstracts/" as *;
+@use "../../../styles/global/headlines";
+@use "../../../styles/global/paragraphs";
+@use "../../../styles/utils";
+
+.farewell {
+  position: relative;
+  // Sits above the kids banner, which tucks up behind the signature on desktop
+  z-index: 1;
+
+  &-title {
+    width: 100%;
+    margin: 1.5rem 0 3rem;
+    text-align: center;
+
+    @media (min-width: $bpTablet) {
+      margin: 3rem 0 4.5rem;
+    }
+
+    @media (min-width: $blDeskSm) {
+      margin: 4.5rem 0 6.6rem;
+    }
+
+    h1 {
+      @extend .hl-one;
+      @include utils.font-sizer(3.4, 6.1, 76.8, 150, 2.8);
+      margin: 0;
+      color: $primaryColor;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+
+  &-content {
+    width: 100%;
+
+    // One blank line between paragraphs, as in the design
+    p {
+      @extend .p-one;
+      margin-bottom: 1.39em;
+      color: $blackColor;
+    }
+
+    &-update {
+      strong {
+        font-weight: 700;
+      }
+
+      time {
+        white-space: nowrap;
+      }
+    }
+
+    p.farewell-content-signature {
+      margin-bottom: 0;
+    }
+  }
+}

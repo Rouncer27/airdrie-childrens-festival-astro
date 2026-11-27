@@ -1,0 +1,23 @@
+---
+import Logo from "../components/common/Logos/Logo.astro";
+import Wrapper from "../components/common/shared/Wrapper.astro";
+import { baseData } from "../data/siteData";
+import mainLogo from "../assets/airdrie-childrens-festival-logo.png";
+import "./header.scss";
+---
+
+<header class="main-header">
+  <Wrapper classes="main-header-wrapper">
+    <div class="main-header-logo">
+      <a href="/">
+        <Logo
+          image={mainLogo}
+          alt={baseData.title}
+          widths={[240, 400, 600, 800, 1200]}
+          sizes="(min-width: 1600px) 405px, (min-width: 1200px) 380px, (min-width: 768px) 300px, 240px"
+          eager
+        />
+      </a>
+    </div>
+  </Wrapper>
+</header>

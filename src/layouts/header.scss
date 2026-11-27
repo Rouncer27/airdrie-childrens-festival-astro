@@ -1,0 +1,41 @@
+@use "../styles/abstracts/" as *;
+
+.main-header {
+  position: relative;
+  padding-top: 3rem;
+
+  @media (min-width: $bpTablet) {
+    padding-top: 4.5rem;
+  }
+
+  @media (min-width: $blDeskSm) {
+    padding-top: 6.7rem;
+  }
+
+  // Nested so it wins over the global .wrap padding regardless of CSS order
+  & &-wrapper {
+    padding-bottom: 0;
+  }
+
+  &-logo {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0 auto;
+
+    @media (min-width: $bpTablet) {
+      max-width: 30rem;
+    }
+
+    @media (min-width: $blDeskMd) {
+      max-width: 38rem;
+    }
+
+    @media (min-width: $blDeskLg) {
+      max-width: 40.5rem;
+    }
+
+    a {
+      display: block;
+    }
+  }
+}

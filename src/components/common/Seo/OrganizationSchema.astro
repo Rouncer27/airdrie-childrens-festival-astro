@@ -1,0 +1,31 @@
+---
+import { getImage } from "astro:assets";
+import { baseData } from "../../../data/siteData";
+import mainLogo from "../../../assets/airdrie-childrens-festival-logo.png";
+
+const siteUrl = Astro.site?.href ?? baseData.url;
+const logo = await getImage({ src: mainLogo, width: 600, format: "png" });
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": baseData.schemaType,
+  "@id": `${siteUrl}#organization`,
+  name: baseData.organizationName,
+  alternateName: baseData.title,
+  url: siteUrl,
+  logo: new URL(logo.src, siteUrl).href,
+  image: baseData.siteImg,
+  description: baseData.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: baseData.addressLocality,
+    addressRegion: baseData.addressRegion,
+    addressCountry: baseData.addressCountry,
+  },
+};
+
+// Escape "<" so content can never close the script tag early
+const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" is:inline set:html={jsonLd} />
