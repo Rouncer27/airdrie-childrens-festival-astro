@@ -1,0 +1,88 @@
+https://www.airdriechildrensfest.com/* https://airdriechildrensfest.com/:splat 301!
+http://www.airdriechildrensfest.com/* https://airdriechildrensfest.com/:splat 301!
+
+https://airdrie-childrens-festival.netlify.app/* https://airdriechildrensfest.com/:splat 301!
+
+# Old WordPress site: every page found on airdriechildrensfest.com (crawled 2026-11-27) goes home.
+# Rules run top to bottom; Netlify treats /page and /page/ the same.
+
+# Pages
+/about/ /
+/contact/ /
+/sponsors/ /
+/volunteer/ /
+/disclaimer/ /
+/privacy-policy/ /
+/calendar/ /
+/faq/ /
+/workshop-sign-up/ /
+
+# Blog posts
+/2018-trailblazer-winner-airdrie-childrens-festival-society/ /
+/2020-festival-dates-announced/ /
+/2021-we-are-coming-for-you/ /
+/2022-airdrie-childrens-festival-a-huge-success/ /
+/2nd-annual-comedy-at-the-bert/ /
+/acf-to-partner-with-volunteer-airdrie/ /
+/airdrie-c/ /
+/airdrie-childrens-festival-announces-2022-dates-and-new-presenting-sponsor/ /
+/airdrie-childrens-festival-workshop-registration-open/ /
+/animated-childrens-musical-sing-chosen-for-outdoor-movie/ /
+/bobs-and-lolo-to-headline-2019-festival/ /
+/bobs-lolo-to-headline-childrens-festival/ /
+/childrens-festival-coming-to-airdrie/ /
+/comedy-at-the-bert/ /
+/guess-whos-back-bobs-and-lolo/ /
+/new-airdrie-society-caters-to-children/ /
+/nine-weeks-and-counting/ /
+/smoke-update-airdrie-childrens-festival/ /
+/south-airdrie-smiles-announced-as-presenting-sponsor-for-the-2026-airdrie-childrens-festival/ /
+/we-are-on-the-clock-our-dates-for-2022-are-confirmed/ /
+/we-are-so-excited-to-have-our-own-2km-fun-and-and-walk-sponsored-by-mckee-homes/ /
+/what-a-weekend-thank-you-airdrie/ /
+
+# Sections (blog archive, The Events Calendar, taxonomies, feeds)
+/blog /
+/blog/* /
+/event /
+/event/* /
+/events /
+/events/* /
+/events-calendar /
+/events-calendar/* /
+/performers /
+/performers/* /
+/organizer /
+/organizer/* /
+/tag /
+/tag/* /
+/category /
+/category/* /
+/author /
+/author/* /
+/feed /
+/feed/* /
+/comments/feed /
+
+# Old sitemaps point to the new one
+/sitemap.xml /sitemap-index.xml
+/wp-sitemap.xml /sitemap-index.xml
+/page-sitemap.xml /sitemap-index.xml
+/post-sitemap.xml /sitemap-index.xml
+/sitemap-misc.xml /sitemap-index.xml
+/sitemap.html /
+/page-sitemap.html /
+/post-sitemap.html /
+/sitemap-misc.html /
+
+# WordPress files, uploads and admin URLs (old image/PDF links, bots probing)
+/wp-content /
+/wp-content/* /
+/wp-includes /
+/wp-includes/* /
+/wp-json /
+/wp-json/* /
+/wp-admin /
+/wp-admin/* /
+/wp-login.php /
+/xmlrpc.php /
